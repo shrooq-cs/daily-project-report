@@ -61,7 +61,7 @@ function normalize(text) {
   return String(text)
     .replace(/[ً-ٟـ]/g, "")
     .replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه")
-    .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+    .replace(/[٠-٩]/g, d => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)))
     .replace(/[^\p{L}\p{N}_\s]/gu, " ")
     .split(/\s+/).filter(Boolean).join(" ");
 }
