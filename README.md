@@ -34,11 +34,11 @@
 
 | الميزة | الوصف |
 |---|---|
-| 🤖 **صياغة بالذكاء الاصطناعي** | يحوّل الملاحظات العامية إلى عربية فصحى هندسية باستخدام Google Gemini |
+| 🤖 **صياغة بالذكاء الاصطناعي** | يحوّل الملاحظات العامية إلى عربية فصحى هندسية باستخدام Google Gemini، والتقرير يطلع في ثانية تقريباً |
 | 🛡️ **فحص ضد الاختلاق** | كل جملة في التقرير تُربط بالعبارة الأصلية من الملاحظات (Structured Output)، وأي جملة ما لها أصل أو فيها رقم جديد تظهر للمراجعة |
 | ✍️ **تصحيح إملائي** | زر يصحح الملاحظات إملائياً ونحوياً قبل إنشاء التقرير |
-| 📄 **تصدير PDF** | تقرير A4 بترويسة الشركة، وجدول بيانات من اليمين لليسار، وتفاصيل الأعمال، وخانات التوقيع والختم |
-| 👁️ **معاينة** | عرض ملف PDF داخل الصفحة قبل تحميله |
+| 📄 **تصدير PDF** | تقرير A4 بترويسة الشركة، وجدول بيانات من اليمين لليسار، وتفاصيل الأعمال، وخانات التوقيع والختم. يطلع من زر "تحميل / طباعة PDF" ثم **حفظ كـ PDF** |
+| 👁️ **معاينة** | عرض شكل التقرير داخل الصفحة قبل الطباعة |
 | 📷 **صور الموقع** | إرفاق صور متعددة، تُصغَّر في المتصفح وتُعدَّل صور الجوال المقلوبة تلقائياً، وتظهر صورتين في كل صف |
 | 🗓️ **تعبئة تلقائية** | التاريخ واليوم والساعة تنعبّى تلقائياً، واليوم يتغير مع التاريخ |
 | 🧩 **خانات مرنة** | إضافة خانة جديدة في أي مكان، أو حذفها، أو تغيير اسمها بالضغط عليه |
@@ -53,7 +53,7 @@
   <img src="docs/images/03-pdf.png" width="600" alt="مثال على ملف PDF">
 </p>
 
-ملف المثال كامل (من نسخة Flask): [`docs/sample-report.pdf`](docs/sample-report.pdf)
+ملف المثال كامل: [`docs/sample-report.pdf`](docs/sample-report.pdf)
 
 ## 📱 على الجوال
 
@@ -66,8 +66,9 @@
 ## 🛠️ التقنيات
 
 - **الخادم:** Python · Flask
-- **الذكاء الاصطناعي:** Google Gemini (`google-genai`) مع Structured Output عبر Pydantic
-- **PDF:** ReportLab · arabic-reshaper · python-bidi لعرض العربية بشكل صحيح
+- **الذكاء الاصطناعي:** Google Gemini (Gemini 3.5 Flash Lite، مع 3.8 Flash احتياط) مع Structured Output
+- **الاستضافة:** GitHub Pages للواجهة، و Cloudflare Workers للوسيط
+- **PDF:** طباعة المتصفح في نسخة Pages، و ReportLab مع arabic-reshaper و python-bidi في نسخة Flask
 - **الصور:** Pillow
 - **الواجهة:** HTML · CSS · JavaScript بدون مكتبات، واتجاه RTL
 
@@ -89,7 +90,8 @@
 ```
 
 - **الواجهة** على GitHub Pages: ملف HTML واحد، والـ PDF ينطلع من المتصفح نفسه عن طريق "طباعة ← حفظ كـ PDF"، عشان يطلع الخط العربي صحيح.
-- **الوسيط** على Cloudflare Workers: يحفظ مفتاح Gemini كـ Secret بحيث ما يظهر لأي زائر، ويقبل طلبات الموقع بس (CORS)، وفيه حد للطلبات لكل مستخدم، ويسوي فحص الجمل.
+- **الوسيط** على Cloudflare Workers: يحفظ مفتاح Gemini كـ Secret بحيث ما يظهر لأي زائر، ويقبل طلبات الموقع بس (CORS)، وفيه حد 30 طلب بالساعة لكل مستخدم، ويسوي فحص الجمل.
+- **النماذج:** يستخدم `gemini-3.5-flash-lite` لأنه سريع، ويعيد المحاولة 3 مرات إذا كان عليه ضغط، وبعدها يجرب `gemini-3.8-flash` كاحتياط. وكل محاولة لها مهلة 20 ثانية عشان الموقع ما يعلّق. تقدر تغيّر الترتيب من `MODELS` في أول `worker.js`.
 
 ## 🚀 النشر
 
@@ -154,4 +156,4 @@ daily-project-report/
 
 **Live:** https://shrooq-cs.github.io/daily-project-report/ — static front end on GitHub Pages, Gemini calls go through a Cloudflare Worker that keeps the API key secret.
 
-**Stack:** Cloudflare Workers, GitHub Pages, Python, Flask, Google Gemini (structured output), ReportLab, Pillow, vanilla JS (RTL).
+**Stack:** Cloudflare Workers, GitHub Pages, Google Gemini (3.5 Flash Lite with 3.8 Flash fallback, structured output), vanilla JS (RTL), browser print-to-PDF. A Flask + ReportLab version is included for running locally.
