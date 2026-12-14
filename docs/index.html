@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>شركة الآفاق للمقاولات</title>
+  <style>
+/* عام */
+* { box-sizing: border-box; }
+body { margin: 0; padding: 0; direction: rtl; font-family: Arial, Tahoma, sans-serif; background: #f3f5f9; color: #263445; }
+
+/* رأس الشركة */
+.company-header { background: #142e50; color: white; padding: 25px 20px; display: flex; align-items: center; justify-content: center; gap: 18px; border-bottom: 5px solid #c49a45; text-align: center; }
+.company-header h1 { margin: 0 0 8px; font-size: 27px; }
+.company-header p { margin: 0; color: #e0d2b5; font-size: 14px; direction: ltr; }
+.company-logo { width: 65px; height: 65px; border: 2px solid #c49a45; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #c49a45; font-size: 35px; flex-shrink: 0; }
+
+/* الحاوية */
+.container { width: 92%; max-width: 1000px; margin: 30px auto; padding: 30px; background: white; border-radius: 12px; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.07); }
+.container > h2 { color: #142e50; text-align: center; margin-top: 0; font-size: 24px; }
+.subtitle { text-align: center; color: #777; margin-bottom: 30px; }
+
+/* خانات البيانات */
+.info, .extra-fields-container { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.info { margin-bottom: 25px; }
+.extra-fields-container { width: 100%; margin: 20px 0; padding: 0; }
+.field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.field label { font-weight: bold; color: #142e50; font-size: 15px; }
+.field input, .field select { display: block; width: 100%; height: 46px; min-height: 46px; padding: 10px 12px; border: 1px solid #d3d9e2; border-radius: 7px; background: #fff; color: #263445; font-family: inherit; font-size: 15px; outline: none; }
+.field input:focus, .field select:focus { border-color: #c49a45; box-shadow: 0 0 0 2px rgba(196, 154, 69, 0.12); }
+.field input[type="date"] { direction: ltr; text-align: right; }
+.field input[type="file"] { height: auto; } /* جديد: خانة الصور */
+.notes-section .field { margin-top: 15px; }
+
+/* الصناديق */
+.notes-section, .field-tools, .report-item { background: #f8f9fc; border: 1px solid #e1e5ec; border-radius: 10px; }
+.notes-section { margin-top: 25px; padding: 22px; }
+.field-tools { margin-top: 35px; padding: 22px; }
+.notes-section h3, .field-tools h3 { color: #142e50; margin-top: 0; }
+.notes-section h3 { margin-bottom: 15px; }
+.field-tools p { color: #666; line-height: 1.7; }
+.field-tools input { width: 100%; height: 45px; padding: 10px; margin-bottom: 12px; border: 1px solid #d3d9e2; border-radius: 7px; font-family: inherit; font-size: 15px; }
+.divider { height: 1px; background: #ddd; margin: 22px 0; }
+
+/* مربعات النص */
+.notes-section textarea, .report-item textarea { width: 100%; border: 1px solid #d3d9e2; font-family: inherit; font-size: 15px; line-height: 1.8; resize: vertical; }
+.notes-section textarea { min-height: 150px; padding: 14px; border-radius: 7px; outline: none; }
+.notes-section textarea:focus { border-color: #c49a45; }
+.report-item textarea { min-height: 85px; padding: 12px; border-radius: 6px; }
+
+/* الأزرار */
+button { border: none; border-radius: 7px; padding: 12px 20px; background: #142e50; color: white; font-family: inherit; font-size: 15px; cursor: pointer; transition: 0.2s; }
+button:hover { background: #20446f; }
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
+button.secondary { background: #c49a45; color: #fff; }
+button.secondary:hover { background: #a98236; }
+.delete-btn { margin-top: 10px; background: #a63d3d; }
+.delete-btn:hover { background: #842d2d; }
+
+/* التقرير الناتج */
+#result { margin-top: 30px; }
+#result h2 { color: #142e50; border-bottom: 3px solid #c49a45; padding-bottom: 12px; }
+#result > button { margin: 8px 5px; }
+.report-item { margin: 15px 0; padding: 15px; border-radius: 8px; }
+
+/* التذييل */
+footer { padding: 22px; background: #142e50; color: white; text-align: center; border-top: 4px solid #c49a45; }
+footer p { margin: 6px; }
+
+/* جديد: تصميم ملف PDF */
+.pdf-page { width: 794px; background: #fff; color: #000; font-family: Arial, Tahoma, sans-serif; direction: rtl; }
+.pdf-header { background: #142E50; height: 140px; display: flex; align-items: center; gap: 22px; padding: 0 40px; }
+.pdf-logo { width: 78px; height: 78px; display: flex; align-items: center; justify-content: center; color: #C49A45; font-size: 17px; flex-shrink: 0; }
+.pdf-name { color: #fff; font-size: 25px; margin-bottom: 8px; }
+.pdf-en { color: #fff; font-size: 13px; direction: ltr; text-align: right; }
+.pdf-body { padding: 10px 53px 40px; }
+.pdf-body h1 { text-align: center; font-size: 24px; font-weight: normal; margin: 22px 0 28px; }
+.pdf-box { border: 1px solid #000; padding: 9px 11px; font-size: 15px; margin-bottom: 14px; }
+.pdf-shade { background: #E8E8E8; font-size: 16px; }
+.pdf-table { width: 100%; border-collapse: collapse; margin: 4px 0 26px; font-size: 15px; table-layout: fixed; }
+.pdf-table th, .pdf-table td { border: 1px solid #000; padding: 8px 4px; text-align: center; font-weight: normal; }
+.pdf-table th { background: #E8E8E8; }
+.pdf-text { font-size: 16px; line-height: 2; margin: 4px 6px 18px; text-align: justify; }
+.pdf-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+.pdf-photos img { width: 100%; height: 225px; object-fit: contain; }
+.pdf-sign { display: flex; justify-content: space-between; font-size: 16px; margin-top: 70px; }
+
+.pdf-preview { margin-top: 15px; overflow-x: auto; border: 1px solid #ddd; background: #888; padding: 15px; }
+.pdf-preview .pdf-page { margin: 0 auto; box-shadow: 0 2px 10px rgba(0,0,0,.3); min-height: 1123px; }
+#printArea { display: none; }
+@page { size: A4; margin: 0; }
+@media print {
+  body { background: #fff; }
+  body > *:not(#printArea) { display: none !important; }
+  #printArea { display: block; }
+  .pdf-page { width: 210mm; }
+  .pdf-header, .pdf-shade, .pdf-table th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .pdf-photos img, .pdf-table, .pdf-box, .pdf-sign { break-inside: avoid; }
+}
+
+/* الجوال */
+@media (max-width: 650px) {
+  .company-header { padding: 20px 10px; gap: 12px; }
+  .company-header h1 { font-size: 20px; }
+  .company-logo { width: 52px; height: 52px; font-size: 28px; }
+  .container { width: 94%; padding: 18px; margin: 18px auto; }
+  .info, .extra-fields-container { grid-template-columns: 1fr; }
+  .buttons { flex-direction: column; }
+  .buttons button { width: 100%; }
+}
+  </style>
+</head>
+<body>
+  <header class="company-header">
+    <div class="company-logo"><span>▥</span></div>
+    <div>
+      <h1>شركة الآفاق للمقاولات</h1>
+      <p>Al-Afaq Contracting Company</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2>مولّد التقرير اليومي للموقع</h2>
+    <p class="subtitle">مساعد ذكي لإعداد التقارير الهندسية الرسمية</p>
+
+    <!-- بيانات التقرير -->
+    <section class="info" id="reportFields">
+      <div class="field" data-field="التاريخ"><label>التاريخ</label><input type="date" id="date"></div>
+      <div class="field" data-field="اليوم"><label>اليوم</label><input type="text" id="day" readonly></div>
+      <div class="field" data-field="الساعة"><label>الساعة</label><input type="text" id="time" readonly></div>
+      <div class="field" data-field="اسم المشروع"><label>اسم المشروع</label><input type="text" placeholder="اسم المشروع"></div>
+      <div class="field" data-field="الموقع"><label>الموقع</label><input type="text" placeholder="موقع المشروع"></div>
+      <div class="field" data-field="اسم المهندس"><label>اسم المهندس</label><input type="text" placeholder="اسم المهندس"></div>
+    </section>
+
+    <!-- الملاحظات والصور -->
+    <section class="notes-section">
+      <h3>ملاحظات المهندس</h3>
+      <textarea id="notes" placeholder="اكتب ملاحظاتك بأي لهجة أو لغة عربية..."></textarea>
+
+      <!-- جديد: خانة صور اختيارية مع زر حذف -->
+      <div class="field" data-field="الصور">
+        <label for="images">صور الموقع (اختياري)</label>
+        <input type="file" id="images" accept="image/*" multiple>
+        <button type="button" class="secondary" onclick="this.parentElement.remove()">حذف خانة الصور</button>
+      </div>
+
+      <div class="buttons">
+        <button id="correct" type="button">تصحيح إملائي</button>
+        <button id="go" type="button">إنشاء التقرير</button>
+        <button id="sample" type="button" class="secondary">تجربة مثال</button>
+      </div>
+    </section>
+
+    <div id="result"></div>
+
+    <!-- إدارة الخانات -->
+    <section class="field-tools">
+      <h3>إدارة خانات التقرير</h3>
+      <p>اكتبي اسم الخانة التي تريدين حذفها من التقرير.</p>
+      <input id="deleteFieldName" type="text" placeholder="مثال: الساعة">
+      <button id="deleteField" type="button">حذف الخانة</button>
+      <div class="divider"></div>
+      <p>يمكنك أيضًا إضافة خانة جديدة إلى التقرير.</p>
+      <input id="newFieldName" type="text" placeholder="اسم الخانة الجديدة">
+      <button id="addField" type="button">+ إضافة خانة</button>
+    </section>
+
+    <!-- بيانات الشركة: تغيير الاسم والشعار -->
+    <section class="field-tools">
+      <h3>بيانات الشركة</h3>
+      <input id="companyName" type="text" placeholder="اسم الشركة بالعربي">
+      <input id="companyEn" type="text" placeholder="اسم الشركة بالإنجليزي">
+      <p>الشعار (صورة):</p>
+      <input id="companyLogo" type="file" accept="image/*">
+      <p>شكل الشعار:</p>
+      <select id="logoShape" style="width:100%;height:45px;margin-bottom:12px;font-size:15px">
+        <option value="circle">دائرة</option>
+        <option value="rounded">مربع بزوايا ناعمة</option>
+        <option value="square">مربع</option>
+        <option value="none">بدون إطار</option>
+      </select>
+      <button id="saveCompany" type="button">حفظ بيانات الشركة</button>
+    </section>
+  </main>
+
+  <div id="printArea"></div>
+
+  <footer>
+    <p>شركة الآفاق للمقاولات</p>
+    <p>الجودة .. الالتزام .. الاحترافية</p>
+  </footer>
+
+  <script>
+// ---------- الإعداد: رابط الوسيط (Cloudflare Worker) ----------
+const API_URL = "https://daily-report-api.ashrooq282.workers.dev";
+
+// ---------- العناصر ----------
+const $ = id => document.getElementById(id);
+const notes = $("notes"), result = $("result"), dateInput = $("date"), reportFields = $("reportFields");
+const days = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+const FIELDS = "#reportFields .field, .extra-fields-container .field";
+const company = JSON.parse(localStorage.getItem("company")) ||
+  { name: "شركة الآفاق للمقاولات", en: "Al-Afaq Contracting Company", logo: "" };
+
+// ينشئ عنصر جديد (زر، عنوان...)
+const make = (tag, props = {}) => Object.assign(document.createElement(tag), props);
+
+// ---------- التاريخ واليوم والوقت ----------
+const daySelect = make("select", { id: "day" });
+days.forEach(d => daySelect.add(new Option(d, d)));
+$("day").replaceWith(daySelect);
+
+function updateDay() {
+  if (dateInput.value) daySelect.value = days[new Date(dateInput.value + "T12:00:00").getDay()];
+}
+
+const now = new Date();
+dateInput.value = [now.getFullYear(), now.getMonth() + 1, now.getDate()]
+  .map(n => String(n).padStart(2, "0")).join("-");
+$("time").value = now.toLocaleTimeString("ar-SA-u-nu-latn", { hour: "2-digit", minute: "2-digit" });
+updateDay();
+dateInput.onchange = updateDay;
+
+// ---------- الخانات ----------
+const allFields = () => [...document.querySelectorAll(FIELDS)];
+const nameOf = field => field.querySelector("label").textContent.trim();
+const findField = name => allFields().find(f => nameOf(f) === name);
+const getReportFields = () =>
+  Object.fromEntries(allFields().map(f => [nameOf(f), f.querySelector("input, select").value]));
+
+// تغيير اسم الخانة بالضغط عليه
+function editableLabel(label) {
+  label.style.cursor = "pointer";
+  label.title = "اضغطي لتغيير اسم الخانة";
+  label.onclick = () => {
+    const oldName = label.textContent.trim();
+    const name = prompt("اكتبي الاسم الجديد للخانة:", oldName)?.trim();
+    if (name === undefined) return;
+    if (!name) return alert("اسم الخانة لا يمكن أن يكون فارغاً");
+    if (name !== oldName && findField(name)) return alert("هذا الاسم مستخدم بالفعل");
+    const input = label.parentElement.querySelector("input, select");
+    label.textContent = name;
+    if (input.tagName === "INPUT") input.placeholder = name;
+  };
+}
+allFields().forEach(f => editableLabel(f.querySelector("label")));
+
+// حذف خانة
+$("deleteField").onclick = () => {
+  const name = $("deleteFieldName").value.trim();
+  if (!name) return alert("اكتبي اسم الخانة أولاً");
+  const field = findField(name);
+  if (!field) return alert("لم أجد خانة بهذا الاسم");
+  field.remove();
+  $("deleteFieldName").value = "";
+  alert("تم حذف الخانة");
+};
+
+// إضافة خانة
+$("addField").onclick = () => {
+  const name = $("newFieldName").value.trim();
+  if (!name) return alert("اكتبي اسم الخانة الجديدة");
+  if (findField(name)) return alert("هذه الخانة موجودة بالفعل");
+
+  const place = prompt("اكتبي مكان إضافة الخانة:\n\nأمثلة:\nبعد التاريخ\nقبل اسم المهندس\nتحت ملاحظة المهندس\nفوق ملاحظة المهندس\nفي النهاية")?.trim();
+  if (place === undefined) return;
+  if (!place) return alert("اكتبي مكان إضافة الخانة");
+
+  const field = make("div", { className: "field" });
+  const label = make("label", { textContent: name });
+  editableLabel(label);
+  field.append(label, make("input", { type: "text", placeholder: name }));
+
+  if (place === "في النهاية") {
+    reportFields.append(field);
+  } else {
+    const match = place.match(/^(بعد|قبل|تحت|فوق)\s+(.+)$/);
+    if (!match) return alert("اكتبي المكان بهذا الشكل: تحت ملاحظة المهندس");
+    const after = match[1] === "بعد" || match[1] === "تحت";
+    const target = match[2].trim();
+
+    if (target.includes("ملاحظ") && target.includes("مهندس")) {
+      const section = document.querySelector(".notes-section");
+      let box = document.querySelector(".extra-fields-container");
+      if (!box) {
+        box = make("section", { className: "info extra-fields-container" });
+        section.after(box);
+      }
+      if (!after) section.before(box);
+      box.append(field);
+    } else {
+      const other = findField(target);
+      if (!other) return alert("لم أجد خانة باسم: " + target);
+      after ? other.after(field) : other.before(field);
+    }
+  }
+  $("newFieldName").value = "";
+  alert("تمت إضافة الخانة في المكان المحدد");
+};
+
+// ---------- الاتصال بالسيرفر ----------
+async function post(url, body) {
+  const response = await fetch(API_URL + url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body)
+  });
+  if (!response.ok) {
+    const data = await response.json().catch(() => ({}));
+    throw new Error(data.error || "تعذر تنفيذ الطلب");
+  }
+  return response;
+}
+
+// يعطل الزر أثناء الانتظار ويعرض الأخطاء
+async function busy(button, waitText, task) {
+  const oldText = button.textContent;
+  button.disabled = true;
+  button.textContent = waitText;
+  try {
+    await task();
+  } catch (error) {
+    alert(error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = oldText;
+  }
+}
+
+$("correct").onclick = () => {
+  const text = notes.value.trim();
+  if (!text) return alert("اكتبي الملاحظات أولاً");
+  busy($("correct"), "جاري التصحيح...", async () => {
+    notes.value = (await (await post("/correct", { notes: text })).json()).corrected;
+    alert("تم تصحيح النص بنجاح");
+  });
+};
+
+$("go").onclick = () => {
+  const text = notes.value.trim();
+  if (!text) return alert("اكتبي الملاحظات أولاً");
+  busy($("go"), "جاري إنشاء التقرير...", async () => {
+    showReport(await (await post("/report", { notes: text })).json());
+  });
+};
+
+// ---------- جديد: الصور (تصغيرها قبل الإرسال) ----------
+async function getImages() {
+  const files = [...($("images")?.files || [])]; // فارغة إذا انحذفت الخانة
+  return Promise.all(files.map(async file => {
+    const img = await createImageBitmap(file);
+    const scale = Math.min(1, 1200 / Math.max(img.width, img.height));
+    const canvas = make("canvas", { width: img.width * scale, height: img.height * scale });
+    canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+    return canvas.toDataURL("image/jpeg", 0.8);
+  }));
+}
+
+// ---------- عرض التقرير ----------
+function addReportItem(text = "") {
+  const item = make("div", { className: "report-item" });
+  const remove = make("button", { textContent: "حذف الملاحظة", className: "delete-btn" });
+  remove.onclick = () => item.remove();
+  item.append(make("textarea", { value: text }), remove);
+  result.append(item);
+}
+
+function showReport(data) {
+  result.replaceChildren(make("h2", { textContent: "التقرير اليومي - " + company.name }));
+
+  // جديد: تنبيهات الفحص (ما تنطبع في PDF)
+  if (data.warnings?.length) {
+    result.append(make("div", {
+      className: "report-item",
+      style: "border-color:#a63d3d; color:#a63d3d; white-space:pre-line",
+      textContent: "⚠️ راجعي هذه الجمل، ما لقينا لها أصل واضح في الملاحظات:\n" + data.warnings.join("\n")
+    }));
+  }
+
+  data.points.forEach(addReportItem);
+
+  const add = make("button", { textContent: "+ إضافة ملاحظة", className: "secondary" });
+  add.onclick = () => addReportItem();
+  const download = make("button", { textContent: "تحميل / طباعة PDF" });
+  download.onclick = () => busy(download, "جاري تجهيز PDF...", downloadPdf);
+  const preview = make("button", { textContent: "معاينة التقرير" });
+  preview.onclick = () => busy(preview, "جاري تجهيز المعاينة...", previewPdf);
+  result.append(add, preview, download);
+}
+
+// ---------- جديد: إنشاء PDF داخل المتصفح ----------
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const ROW_NAMES = ["التاريخ", "اليوم", "الساعة", "الموقع", "اسم المهندس"];
+
+async function reportElement() {
+  const points = [...result.querySelectorAll(".report-item textarea")].map(t => t.value.trim()).filter(Boolean);
+  const fields = getReportFields();
+  const images = await getImages();
+  const shape = company.shape || "circle";
+  const radius = { circle: "50%", rounded: "10px", square: "0", none: "0" }[shape];
+  const border = shape === "none" ? "none" : "3px solid #C49A45";
+  const firstWord = (company.name.replace("شركة", "").trim().split(/\s+/)[0]) || company.name;
+  const logo = company.logo ? `<img src="${company.logo}" style="width:70%;height:70%;object-fit:contain">` : esc(firstWord);
+
+  const extra = Object.entries(fields)
+    .filter(([k, v]) => !ROW_NAMES.includes(k) && String(v || "").trim())
+    .map(([k, v]) => `<div class="pdf-box">${esc(k)}: ${esc(v)}</div>`).join("");
+  const row = ROW_NAMES.filter(n => String(fields[n] || "").trim());
+  const table = row.length ? `<table class="pdf-table"><tr>${row.map(n => `<th>${esc(n)}</th>`).join("")}</tr>
+    <tr>${row.map(n => `<td>${esc(fields[n])}</td>`).join("")}</tr></table>` : "";
+  const photos = images.length ? `<div class="pdf-box pdf-shade">صور الموقع</div>
+    <div class="pdf-photos">${images.map(src => `<img src="${src}">`).join("")}</div>` : "";
+
+  const el = make("div", { className: "pdf-page" });
+  el.innerHTML = `
+    <div class="pdf-header">
+      <div class="pdf-logo" style="border-radius:${radius};border:${border}">${logo}</div>
+      <div><div class="pdf-name">${esc(company.name)}</div><div class="pdf-en">${esc(company.en)}</div></div>
+    </div>
+    <div class="pdf-body">
+      <h1>التقرير اليومي للموقع</h1>
+      ${extra}${table}
+      <div class="pdf-box pdf-shade">تفاصيل الأعمال المنفذة</div>
+      ${points.map(p => `<p class="pdf-text">${esc(p).replace(/\n/g, "<br>")}</p>`).join("")}
+      ${photos}
+      <div class="pdf-sign"><span>توقيع المهندس:</span><span>ختم الشركة:</span></div>
+    </div>`;
+  return el;
+}
+
+// PDF: نستخدم طباعة المتصفح (حفظ كـ PDF) لأنها تعرض العربي بشكل صحيح
+async function downloadPdf() {
+  $("printArea").replaceChildren(await reportElement());
+  const oldTitle = document.title;
+  document.title = `تقرير_${company.name}_${dateInput.value}`;
+  await new Promise(r => setTimeout(r, 300));   // ننتظر تحميل الصور
+  window.print();
+  document.title = oldTitle;
+}
+
+// المعاينة: نفس شكل التقرير داخل الصفحة
+async function previewPdf() {
+  let box = $("preview");
+  if (!box) {
+    box = make("div", { id: "preview", className: "pdf-preview" });
+    result.append(box);
+  }
+  box.replaceChildren(await reportElement());
+  box.scrollIntoView({ behavior: "smooth" });
+}
+
+// ---------- بيانات الشركة (تنحفظ في المتصفح) ----------
+function applyCompany() {
+  const shape = company.shape || "circle";
+  const box = document.querySelector(".company-logo");
+  box.style.borderRadius = { circle: "50%", rounded: "14px", square: "0", none: "0" }[shape];
+  box.style.borderColor = shape === "none" ? "transparent" : "";
+  $("logoShape").value = shape;
+  document.title = company.name;
+  document.querySelector(".company-header h1").textContent = company.name;
+  document.querySelector(".company-header p").textContent = company.en;
+  document.querySelector("footer p").textContent = company.name;
+  if (company.logo) {
+    document.querySelector(".company-logo").replaceChildren(
+      make("img", { src: company.logo, style: "width:75%;height:75%;object-fit:contain" }));
+  }
+  const title = result.querySelector("h2");
+  if (title) title.textContent = "التقرير اليومي - " + company.name;
+}
+applyCompany();
+
+$("saveCompany").onclick = () => busy($("saveCompany"), "جاري الحفظ...", async () => {
+  company.name = $("companyName").value.trim() || company.name;
+  company.en = $("companyEn").value.trim() || company.en;
+  company.shape = $("logoShape").value;
+  const file = $("companyLogo").files[0];
+  if (file) {
+    const img = await createImageBitmap(file);
+    const scale = Math.min(1, 300 / Math.max(img.width, img.height));
+    const canvas = make("canvas", { width: img.width * scale, height: img.height * scale });
+    canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+    company.logo = canvas.toDataURL("image/png");
+  }
+  localStorage.setItem("company", JSON.stringify(company));
+  applyCompany();
+  alert("تم الحفظ");
+});
+
+// ---------- مثال واختصار ----------
+$("sample").onclick = () => {
+  notes.value = "اليوم صبينا سقف الدور الثاني والخرسانة تأخرت ساعتين وتم فحص الموقع بعد الانتهاء";
+};
+notes.onkeydown = e => {
+  if (e.key === "Enter" && e.ctrlKey) $("go").click();
+};
+  </script>
+</body>
+</html> 
