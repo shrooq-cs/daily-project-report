@@ -4,6 +4,8 @@
 
 **مولّد ذكي للتقارير اليومية لمواقع المشاريع الإنشائية.** يكتب المهندس ملاحظاته بأي لهجة، ويحوّلها النظام بالذكاء الاصطناعي إلى تقرير هندسي رسمي بالعربية الفصحى، ثم يصدّره ملف PDF جاهز للطباعة فيه شعار الشركة وبيانات المشروع وصور الموقع.
 
+### 🌐 جرّب الموقع مباشرة: **[shrooq-cs.github.io/daily-project-report](https://shrooq-cs.github.io/daily-project-report/)**
+
 ![الواجهة الرئيسية](docs/images/01-home.png)
 
 ---
@@ -51,7 +53,7 @@
   <img src="docs/images/03-pdf.png" width="600" alt="مثال على ملف PDF">
 </p>
 
-ملف المثال كامل: [`docs/sample-report.pdf`](docs/sample-report.pdf)
+ملف المثال كامل (من نسخة Flask): [`docs/sample-report.pdf`](docs/sample-report.pdf)
 
 ## 📱 على الجوال
 
@@ -78,7 +80,24 @@
 
 ---
 
-## 🚀 التشغيل
+## 🏛️ البنية
+
+```
+المتصفح (GitHub Pages)  ──►  Cloudflare Worker  ──►  Google Gemini
+  docs/index.html            worker/worker.js
+  الواجهة + PDF               المفتاح محفوظ سري
+```
+
+- **الواجهة** على GitHub Pages: ملف HTML واحد، والـ PDF ينطلع من المتصفح نفسه عن طريق "طباعة ← حفظ كـ PDF"، عشان يطلع الخط العربي صحيح.
+- **الوسيط** على Cloudflare Workers: يحفظ مفتاح Gemini كـ Secret بحيث ما يظهر لأي زائر، ويقبل طلبات الموقع بس (CORS)، وفيه حد للطلبات لكل مستخدم، ويسوي فحص الجمل.
+
+## 🚀 النشر
+
+1. **Cloudflare:** أنشئ Worker والصق فيه `worker/worker.js`، وبعدها من Settings ← Variables and Secrets أضف Secret باسم `GEMINI_API_KEY`.
+2. حط رابط الـ Worker في `API_URL` داخل `docs/index.html`، وحط رابط موقعك في `ALLOWED_ORIGINS` داخل `worker.js`.
+3. **GitHub Pages:** من Settings ← Pages اختر الفرع `main` والمجلد `/docs`.
+
+## 💻 التشغيل محلياً (نسخة Flask)
 
 ```bash
 git clone https://github.com/shrooq-cs/daily-project-report.git
@@ -106,12 +125,13 @@ python app.py
 
 ```
 daily-project-report/
-├── app.py              # الخادم: الذكاء الاصطناعي، الفحص، إنشاء PDF
-├── web/
-│   ├── index.html      # الواجهة
-│   ├── script.js
-│   └── style.css
-├── docs/               # الصور ومثال PDF
+├── docs/
+│   ├── index.html      # الموقع على GitHub Pages
+│   └── images/         # صور الـ README
+├── worker/
+│   └── worker.js       # وسيط Cloudflare (يحفظ مفتاح Gemini)
+├── app.py              # نسخة Flask للتشغيل المحلي
+├── web/                # واجهة نسخة Flask
 ├── requirements.txt
 └── .env.example
 ```
@@ -120,9 +140,9 @@ daily-project-report/
 
 | المسار | الوظيفة |
 |---|---|
-| `POST /report` | يحوّل الملاحظات إلى تقرير رسمي ويرجع التنبيهات |
-| `POST /correct` | تصحيح إملائي ونحوي للملاحظات |
-| `POST /download-pdf` | ينشئ ملف PDF من التقرير والخانات والصور |
+| `POST /report` | يحوّل الملاحظات إلى تقرير رسمي ويرجع التنبيهات (Worker و Flask) |
+| `POST /correct` | تصحيح إملائي ونحوي للملاحظات (Worker و Flask) |
+| `POST /download-pdf` | ينشئ ملف PDF على الخادم (نسخة Flask بس) |
 
 ---
 
@@ -132,4 +152,6 @@ daily-project-report/
 
 **Daily Project Report** is a Flask web app that turns a site engineer's informal Arabic notes into a formal daily construction report using Google Gemini, then exports it as a branded A4 PDF with project details, site photos, and signature/stamp fields. Each generated sentence is tied to a quoted source phrase from the notes. Sentences without a source, or with numbers not in the notes, are flagged for review.
 
-**Stack:** Python, Flask, Google Gemini (structured output), ReportLab, Pillow, vanilla JS (RTL).
+**Live:** https://shrooq-cs.github.io/daily-project-report/ — static front end on GitHub Pages, Gemini calls go through a Cloudflare Worker that keeps the API key secret.
+
+**Stack:** Cloudflare Workers, GitHub Pages, Python, Flask, Google Gemini (structured output), ReportLab, Pillow, vanilla JS (RTL).
