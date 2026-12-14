@@ -1,7 +1,8 @@
 // Cloudflare Worker: وسيط بين الموقع و Gemini
 // المفتاح محفوظ كـ Secret باسم GEMINI_API_KEY ولا يظهر للمستخدمين
 
-const MODEL = "gemini-3.8-flash";
+// يجرب النموذج السريع أكثر من مرة، وإذا فشل يجرب 3.8 كاحتياط
+const MODELS = ["gemini-3.5-flash-lite", "gemini-3.5-flash-lite", "gemini-3.5-flash-lite", "gemini-3.8-flash"];
 const ALLOWED_ORIGINS = ["https://shrooq-cs.github.io"];
 const MAX_NOTES = 5000;          // أقصى طول للملاحظات
 const LIMIT_PER_HOUR = 30;       // أقصى عدد طلبات لكل IP في الساعة (تقريبي)
@@ -34,13 +35,13 @@ function tooMany(ip) {
 }
 
 async function askGemini(env, prompt, generationConfig) {
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
-  const body = { contents: [{ parts: [{ text: prompt }] }] };
-  if (generationConfig) body.generationConfig = generationConfig;
+  const body = { contents: [{ parts: [{ text: prompt }] }], generationConfig: { thinkingConfig: { thinkingLevel: "low" } } };
+  if (generationConfig) Object.assign(body.generationConfig, generationConfig);
   let lastError;
-  for (let attempt = 0; attempt < 4; attempt++) {   // أربع محاولات
+  for (let attempt = 0; attempt < MODELS.length; attempt++) {
     try {
-      const res = await fetch(url, {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODELS[attempt]}:generateContent`;
+      const res = await fetch(url, { signal: AbortSignal.timeout(20000),
         method: "POST",
         headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
         body: JSON.stringify(body),
@@ -49,8 +50,8 @@ async function askGemini(env, prompt, generationConfig) {
       const data = await res.json();
       return data.candidates[0].content.parts.map(p => p.text || "").join("");
     } catch (e) {
-      lastError = e;
-      await new Promise(r => setTimeout(r, 3000));
+      lastError = e; console.error("Gemini error:", String(e));
+      await new Promise(r => setTimeout(r, 1500));
     }
   }
   throw lastError;
