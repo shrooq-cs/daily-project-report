@@ -1,0 +1,73 @@
+/* عام */
+* { box-sizing: border-box; }
+body { margin: 0; padding: 0; direction: rtl; font-family: Arial, Tahoma, sans-serif; background: #f3f5f9; color: #263445; }
+
+/* رأس الشركة */
+.company-header { background: #142e50; color: white; padding: 25px 20px; display: flex; align-items: center; justify-content: center; gap: 18px; border-bottom: 5px solid #c49a45; text-align: center; }
+.company-header h1 { margin: 0 0 8px; font-size: 27px; }
+.company-header p { margin: 0; color: #e0d2b5; font-size: 14px; direction: ltr; }
+.company-logo { width: 65px; height: 65px; border: 2px solid #c49a45; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #c49a45; font-size: 35px; flex-shrink: 0; }
+
+/* الحاوية */
+.container { width: 92%; max-width: 1000px; margin: 30px auto; padding: 30px; background: white; border-radius: 12px; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.07); }
+.container > h2 { color: #142e50; text-align: center; margin-top: 0; font-size: 24px; }
+.subtitle { text-align: center; color: #777; margin-bottom: 30px; }
+
+/* خانات البيانات */
+.info, .extra-fields-container { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.info { margin-bottom: 25px; }
+.extra-fields-container { width: 100%; margin: 20px 0; padding: 0; }
+.field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.field label { font-weight: bold; color: #142e50; font-size: 15px; }
+.field input, .field select { display: block; width: 100%; height: 46px; min-height: 46px; padding: 10px 12px; border: 1px solid #d3d9e2; border-radius: 7px; background: #fff; color: #263445; font-family: inherit; font-size: 15px; outline: none; }
+.field input:focus, .field select:focus { border-color: #c49a45; box-shadow: 0 0 0 2px rgba(196, 154, 69, 0.12); }
+.field input[type="date"] { direction: ltr; text-align: right; }
+.field input[type="file"] { height: auto; } /* جديد: خانة الصور */
+.notes-section .field { margin-top: 15px; }
+
+/* الصناديق */
+.notes-section, .field-tools, .report-item { background: #f8f9fc; border: 1px solid #e1e5ec; border-radius: 10px; }
+.notes-section { margin-top: 25px; padding: 22px; }
+.field-tools { margin-top: 35px; padding: 22px; }
+.notes-section h3, .field-tools h3 { color: #142e50; margin-top: 0; }
+.notes-section h3 { margin-bottom: 15px; }
+.field-tools p { color: #666; line-height: 1.7; }
+.field-tools input { width: 100%; height: 45px; padding: 10px; margin-bottom: 12px; border: 1px solid #d3d9e2; border-radius: 7px; font-family: inherit; font-size: 15px; }
+.divider { height: 1px; background: #ddd; margin: 22px 0; }
+
+/* مربعات النص */
+.notes-section textarea, .report-item textarea { width: 100%; border: 1px solid #d3d9e2; font-family: inherit; font-size: 15px; line-height: 1.8; resize: vertical; }
+.notes-section textarea { min-height: 150px; padding: 14px; border-radius: 7px; outline: none; }
+.notes-section textarea:focus { border-color: #c49a45; }
+.report-item textarea { min-height: 85px; padding: 12px; border-radius: 6px; }
+
+/* الأزرار */
+button { border: none; border-radius: 7px; padding: 12px 20px; background: #142e50; color: white; font-family: inherit; font-size: 15px; cursor: pointer; transition: 0.2s; }
+button:hover { background: #20446f; }
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
+button.secondary { background: #c49a45; color: #fff; }
+button.secondary:hover { background: #a98236; }
+.delete-btn { margin-top: 10px; background: #a63d3d; }
+.delete-btn:hover { background: #842d2d; }
+
+/* التقرير الناتج */
+#result { margin-top: 30px; }
+#result h2 { color: #142e50; border-bottom: 3px solid #c49a45; padding-bottom: 12px; }
+#result > button { margin: 8px 5px; }
+.report-item { margin: 15px 0; padding: 15px; border-radius: 8px; }
+
+/* التذييل */
+footer { padding: 22px; background: #142e50; color: white; text-align: center; border-top: 4px solid #c49a45; }
+footer p { margin: 6px; }
+
+/* الجوال */
+@media (max-width: 650px) {
+  .company-header { padding: 20px 10px; gap: 12px; }
+  .company-header h1 { font-size: 20px; }
+  .company-logo { width: 52px; height: 52px; font-size: 28px; }
+  .container { width: 94%; padding: 18px; margin: 18px auto; }
+  .info, .extra-fields-container { grid-template-columns: 1fr; }
+  .buttons { flex-direction: column; }
+  .buttons button { width: 100%; }
+}
